@@ -32,3 +32,7 @@ The initial P0-A setup uses:
 - depth: 160 x 120
 - CPU raycast perfect depth
 - no sensor noise
+
+## Planned P0-F-62 changes
+
+The deployment instructions above describe the current implementation. The planned differential deployment and test assemblies are documented in [test environment design](../P0-F-62-test-environment-design.md) and [test specification](../P0-F-62-test-spec.md).
