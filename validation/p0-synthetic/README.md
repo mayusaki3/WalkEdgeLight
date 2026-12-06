@@ -26,3 +26,11 @@ No sensor noise, temporal processing, ARKit, ARCore, product UI, or hazard class
 - `results/`: generated validation results. Large or transient generated data should not be committed.
 
 The structure may change as the PoC develops.
+
+## P0-F-62 (planned)
+
+- [Projection design](P0-F-62-design.md)
+- [Test environment and deployment design](P0-F-62-test-environment-design.md)
+- [Test specification (review draft)](P0-F-62-test-spec.md)
+
+Implementation and execution are pending.
