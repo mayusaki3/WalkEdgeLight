@@ -27,7 +27,9 @@ No sensor noise, temporal processing, ARKit, ARCore, product UI, or hazard class
 
 The structure may change as the PoC develops.
 
-## P0-F-62 (planned)
+## P0-F-62 (migration planning)
+
+The approved direction is engine independence followed by gradual migration to Godot C#. See [migration plan](P0-F-62-migration-plan.md). The following existing Unity-specific designs are retained as historical design assets; Unity-specific implementation is on hold. Common requirements and test criteria will be reorganized.
 
 - [Projection design](P0-F-62-design.md)
 - [Test environment and deployment design](P0-F-62-test-environment-design.md)
