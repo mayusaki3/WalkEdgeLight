@@ -47,6 +47,10 @@ JSONのschemaVersionは1、filesはProbeルートからの相対パス配列と�
 ## 7. 検証
 [P0-F-62 テスト仕様書](P0-F-62-test-spec.md) を参照する。単体テストのカバレッジ100%を必須とする。実行結果は未取得。
 
+### 7.1 PowerShellテスト基盤
+
+差分展開処理のテストにはPesterを使用する。単体テスト対象コードはPester Code Coverageで計測し、100%を要求する。導入済みバージョンと実動作は未確認。
+
 ## 8. 参照
 - [現行展開スクリプト](probe/BuildProbeAssets.ps1)
 - [Unity Code Coverage 1.3](https://docs.unity3d.com/Packages/com.unity.testtools.codecoverage@1.3/manual/index.html)
