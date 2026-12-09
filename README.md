@@ -12,6 +12,12 @@ The initial validation focuses on whether nearby walking-surface geometry can be
 
 The current development target includes detecting small height differences around 20 mm. This is a validation target, not a guaranteed detection or safety specification.
 
+## Development architecture
+
+Engine independence is a permanent design principle. The validation environment will migrate gradually from Unity to Godot C#. Existing Unity validation assets are retained; new Unity-specific development is on hold in principle. The production application platform remains undecided.
+
+See [P0-F-62 migration plan](validation/p0-synthetic/P0-F-62-migration-plan.md).
+
 ## Documentation policy
 
 Project documentation follows **HLDocS 0.6.1-preview**.
