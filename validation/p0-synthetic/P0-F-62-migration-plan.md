@@ -51,6 +51,10 @@ Godot 4.8 stable .NET（Windows x86_64）を採用対象とする。公式リリ
 
 参照: [Godot 4.8](https://godotengine.org/download/archive/4.8-stable/)、[C# prerequisites](https://docs.godotengine.org/en/4.8/tutorials/scripting/c_sharp/c_sharp_basics.html)、[4.8 migration guide](https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.8.html)。
 
+### 3.6 Coreターゲットフレームワーク（承認済み）
+
+Coreはnet10.0の単一ターゲットとし、C# 14、.NET SDK 10.0系 x64を採用する。マルチターゲットおよびUnity互換コードは追加しない。具体的なSDKバージョンはローカル環境確認後に確定する。独立ビルドおよびGodot動作は未検証。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
