@@ -59,6 +59,12 @@ Coreはnet10.0の単一ターゲットとし、C# 14、.NET SDK 10.0系 x64を�
 
 2026-12-17、利用者提示のdotnet --info、--list-sdks、--list-runtimesの結果から、SDK 10.0.401、Runtime 10.0.12、MSBuild 18.9.11、win-x64、Windows 10.0.26300を確認した。.NET環境要件を満たす。D:\\でglobal.jsonは未検出だが、リポジトリ内のSDK選択は未確認。追加ワークロードの警告は今回のWindows向け通常の.NETライブラリ開発では対処不要と判断する。SDK固定方式およびGodot動作は未確定・未検証。
 
+### 3.8 SDKバージョン管理（承認済み）
+
+最低SDKバージョンを10.0.401とし、global.jsonのrollForwardをlatestFeature、allowPrereleaseをfalseとする。同一major・minor内のfeature bandおよびパッチ更新を許容する。検証時には実際に使用したSDKバージョンを記録する。global.jsonの配置および作成は後続工程で決定する。
+
+参照: [Microsoft global.json](https://learn.microsoft.com/ja-jp/dotnet/core/tools/global-json#rollforward)。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
