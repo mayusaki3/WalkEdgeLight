@@ -45,6 +45,12 @@ UnityとGodotの両対応は移行期間中の一時的な状態であり、恒�
 
 採用するGodotの推奨.NETバージョンを基準とする。Unity互換性のみを理由としたバージョン制限、マルチターゲット化、互換コード追加は行わない。Godotバージョン、対応.NET SDK、Coreターゲットフレームワーク、テスト基盤の順に決定する。具体的なバージョンは未確定。
 
+### 3.5 Godot採用バージョン（承認済み）
+
+Godot 4.8 stable .NET（Windows x86_64）を採用対象とする。公式リリース日は2026-12-10。公式要件は.NET SDK 10.0以上。Coreの具体的なターゲットフレームワークとSDKの固定バージョンは次の判断で確定する。ローカル動作は未検証。
+
+参照: [Godot 4.8](https://godotengine.org/download/archive/4.8-stable/)、[C# prerequisites](https://docs.godotengine.org/en/4.8/tutorials/scripting/c_sharp/c_sharp_basics.html)、[4.8 migration guide](https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.8.html)。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
