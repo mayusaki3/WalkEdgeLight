@@ -61,9 +61,13 @@ Coreはnet10.0の単一ターゲットとし、C# 14、.NET SDK 10.0系 x64を�
 
 ### 3.8 SDKバージョン管理（承認済み）
 
-最低SDKバージョンを10.0.401とし、global.jsonのrollForwardをlatestFeature、allowPrereleaseをfalseとする。同一major・minor内のfeature bandおよびパッチ更新を許容する。検証時には実際に使用したSDKバージョンを記録する。global.jsonの配置および作成は後続工程で決定する。
+最低SDKバージョンを10.0.401とし、global.jsonのrollForwardをlatestFeature、allowPrereleaseをfalseとする。同一major・minor内のfeature bandおよびパッチ更新を許容する。検証時には実際に使用したSDKバージョンを記録する。global.jsonの配置は3.9に従う。
 
 参照: [Microsoft global.json](https://learn.microsoft.com/ja-jp/dotnet/core/tools/global-json#rollforward)。
+
+### 3.9 SDK設定配置（承認済み）
+
+global.jsonはvalidation/p0-synthetic/直下に配置し、Core、Godot、テストの共通設定とする。.NET CLIは同ディレクトリまたはその配下から実行する。リポジトリ全体には制約を設けない。
 
 ## 4. 判定原則
 
