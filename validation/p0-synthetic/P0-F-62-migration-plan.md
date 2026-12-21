@@ -76,8 +76,8 @@ global.jsonはvalidation/p0-synthetic/直下に配置し、Core、Godot、テス
 | ENV-01 | PASS | 4.8.stable.mono.official.6b1d9928d、Windows win64配布ファイル |
 | ENV-02 | PASS | Project Manager起動・終了、OpenGL 3.3.0 NVIDIA 610.47、RTX 4050 Laptop GPU、Compatibility、利用者確認 |
 | ENV-03 | PASS | 2026-12-21、Godot.NET.Sdk/4.8.0、net10.0、SDK 10.0.401、復元・ビルド成功、23.8秒、提示ログ上警告・エラーなし |
-| ENV-04 | 未実施 | C#スクリプト実行 |
-| ENV-05 | 未実施 | ヘッドレス実行 |
+| ENV-04 | 部分PASS | C#ロード、Readyメッセージ1回、シーン起動確認。Editor停止操作のみ未確認 |
+| ENV-05 | PASS | --headless --path . --quit-after 60 res://main.tscn、Readyメッセージ1回、終了コード0 |
 
 環境確認用プロジェクトはWalkEdgeLightGodotProbe。リポジトリ外で作成し、Godot自動生成csprojを変更せずにビルドした。Core独立ビルドおよびglobal.json適用は未検証。
 
