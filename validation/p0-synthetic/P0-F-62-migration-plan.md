@@ -111,6 +111,10 @@ validation/p0-synthetic/直下にglobal.jsonおよび.gitignoreを配置する�
 
 Microsoft.NET.Sdk、TargetFramework=net10.0、OutputType=Library、AssemblyName=WalkEdgeLight.Validation.Core、RootNamespace=WalkEdgeLight.Validation、LangVersion=14.0、ImplicitUsings=disable、Nullable=enable、TreatWarningsAsErrors=falseとする。外部パッケージは追加しない。警告は個別評価し、一律抑制しない。既存コードの修正が必要な場合は変更内容を確認してから実施する。
 
+### 3.15 単体テスト実行基盤（承認済み）
+
+Microsoft.Testing.Platform（MTP）を採用し、NUnit、Coverlet.MTP、.NET 10、dotnet testを組み合わせる。VSTestとの両対応は要件としない。行・分岐カバレッジ100%を維持する。具体的なパッケージバージョン、相互依存関係、カバレッジ閾値の自動判定方法は確認後に確定する。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
