@@ -69,6 +69,18 @@ Coreはnet10.0の単一ターゲットとし、C# 14、.NET SDK 10.0系 x64を�
 
 global.jsonはvalidation/p0-synthetic/直下に配置し、Core、Godot、テストの共通設定とする。.NET CLIは同ディレクトリまたはその配下から実行する。リポジトリ全体には制約を設けない。
 
+### 3.10 Godot環境検証（途中経過）
+
+| 検証番号 | 結果 | 根拠 |
+| --- | --- | --- |
+| ENV-01 | PASS | 4.8.stable.mono.official.6b1d9928d、Windows win64配布ファイル |
+| ENV-02 | PASS | Project Manager起動・終了、OpenGL 3.3.0 NVIDIA 610.47、RTX 4050 Laptop GPU、Compatibility、利用者確認 |
+| ENV-03 | PASS | 2026-12-21、Godot.NET.Sdk/4.8.0、net10.0、SDK 10.0.401、復元・ビルド成功、23.8秒、提示ログ上警告・エラーなし |
+| ENV-04 | 未実施 | C#スクリプト実行 |
+| ENV-05 | 未実施 | ヘッドレス実行 |
+
+環境確認用プロジェクトはWalkEdgeLightGodotProbe。リポジトリ外で作成し、Godot自動生成csprojを変更せずにビルドした。Core独立ビルドおよびglobal.json適用は未検証。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
