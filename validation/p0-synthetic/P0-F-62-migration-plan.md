@@ -103,6 +103,10 @@ Coreの単体テストはNUnit、カバレッジ計測はCoverletを採用する
 
 対象外：検出アルゴリズム変更、P0-A～F Runner共通化、Godot固有センサー処理、投影条件固定処理、Unity資産削除。
 
+### 3.13 Coreプロジェクト配置（承認済み）
+
+validation/p0-synthetic/直下にglobal.jsonおよび.gitignoreを配置する。既存src/にWalkEdgeLight.Validation.Core.csprojを追加し、既存C#ソースの移動・複製は行わない。tests/Core.Tests/にWalkEdgeLight.Validation.Core.Tests.csprojを配置し、Reconstruction/、Sensors/の構造をテスト対象に対応させる。SDK標準のC#ファイル自動収集を利用する。既存asmdef、package.jsonは移行完了まで維持し、両対応専用コードは追加しない。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
