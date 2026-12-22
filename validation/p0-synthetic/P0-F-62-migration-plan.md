@@ -115,6 +115,10 @@ Microsoft.NET.Sdk、TargetFramework=net10.0、OutputType=Library、AssemblyName=
 
 Microsoft.Testing.Platform（MTP）を採用し、NUnit、Coverlet.MTP、.NET 10、dotnet testを組み合わせる。VSTestとの両対応は要件としない。行・分岐カバレッジ100%を維持する。具体的なパッケージバージョン、相互依存関係、カバレッジ閾値の自動判定方法は確認後に確定する。
 
+### 3.16 NuGetパッケージ管理（承認済み）
+
+validation/p0-synthetic/直下のDirectory.Packages.propsによる中央パッケージ管理とpackages.lock.jsonによる依存関係のロックを採用する。ロックファイルはGit管理対象とし、通常の自動検証はロックモードで復元する。パッケージ更新時は明示的にロックファイルを更新する。独自管理機構は作成しない。具体的なパッケージバージョンおよびGodot SDKとの併用は未検証。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
