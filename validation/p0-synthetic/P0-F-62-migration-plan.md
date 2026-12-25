@@ -135,6 +135,10 @@ P0-F-62-ENV-06はリポジトリ外のD:/WORKPLACE/M1SH/DEV/DotNet/WalkEdgeLight
 
 2026-12-25、利用者のローカル環境からNuGet公式Package Base Address APIを参照し、ENV-06-PRE-01の取得成功を確認した。最新安定版候補はNUnit 5.0.0、NUnit3TestAdapter 6.4.0、Microsoft.Testing.Platform 2.5.3、coverlet.MTP 10.1.1。依存条件および実行互換性は未検証であり、採用バージョンは未確定。
 
+### 3.21 ENV-06パッケージ依存関係確認
+
+2026-12-26、利用者提示のNuGet公式nuspec取得結果によりENV-06-PRE-02の直接依存関係の静的確認をPASSとした。NUnit 5.0.0はnet10.0、NUnit3TestAdapter 6.4.0はnet8.0、MTP 2.5.3はnet9.0、coverlet.MTP 10.1.1はnet10.0の互換グループを候補とする。AdapterはVSTestBridgeおよびMTP.MSBuild 2.5.3以上、AdapterUtilities 18.12.0以上、DependencyModel 8.0.2以上を要求する。coverlet.MTPはMTP 2.5.2以上およびMicrosoft.Extensions.Configuration、Configuration.Json、DependencyInjection 10.0.14以上を要求する。直接依存条件に明示的な矛盾は確認されなかった。推移的依存の解決、実際の資産選択、NUnit実行互換性およびカバレッジ動作は未検証。採用バージョンはENV-06合格後に確定する。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
