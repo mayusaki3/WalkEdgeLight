@@ -151,6 +151,16 @@ Coverlet.MTPの標準閾値判定機能を優先する。行・分岐とも100%�
 
 2026-12-28、利用者提示のSETUP-01結果により設定4ファイルおよびテストコード1ファイルの存在、BranchProbe.csの未作成を確認した。SETUP-01-01～06はPASS。内容の妥当性、SDK選択、復元、ビルドおよびテスト実行は未検証。次はENV-06-01～04を実施する。
 
+### 3.25 ENV-06-01～04実行結果
+
+2026-12-29、利用者提示ログによりENV-06-01～04をPASSとした。SDK 10.0.401、Runtime 10.0.12、MSBuild 18.9.11、win-x64、検証用global.json認識。復元終了0、全体9.8秒、提示ログ上依存競合警告なし。直接依存4件は3.20の候補と一致し、推移的依存18件、ProjectReference 1件を確認した。ロックファイル2件を生成・保存した。
+
+- src/Probe.Core/packages.lock.json SHA256: `2241481B7E74DCDCD600303146B730ECC12CBD8E49AA55755EF95EE499FE229A`
+- tests/Probe.Core.Tests/packages.lock.json SHA256: `9A5E7F05A0B54E6B3EA1AFE93B02CC6F2DBAAF4EF9FCE4020D24218305EF64E4`
+- 証跡: `D:/WORKPLACE/M1SH/DEV/Backups/WalkEdgeLight/P0-F-62-ENV-06/ENV-06-01-04-20261229-005250`
+
+次はENV-06-05のlocked-mode復元。ビルド、テスト実行、カバレッジ判定は未検証であり、採用バージョンは未確定。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
