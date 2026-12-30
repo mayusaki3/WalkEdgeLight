@@ -169,6 +169,10 @@ Coverlet.MTPの標準閾値判定機能を優先する。行・分岐とも100%�
 
 2026-12-30、利用者提示ログによりSETUP-02-A～DをPASSとした。BranchProbe.cs SHA256: `9E5B656DF4D2278AADC04BF4D5BD57AFE02A56733EC0DFFA1FF090F896A62B82`。Debugビルド終了0、5.1秒、テストDLL生成、MTP 2.5.3 win-x64/net10.0のヘルプ取得終了0。--list-tests、--filter、--minimum-expected-tests、--zero-tests-policy、--results-directory、--coverlet、--coverlet-include、--coverlet-output-format、--coverlet-threshold、--coverlet-threshold-type、--coverlet-threshold-statの存在を確認した。標準閾値機能を優先する方針を維持する。複数閾値種別の指定方法、実際の判定・出力先は未検証。証跡: `D:/WORKPLACE/M1SH/DEV/Backups/WalkEdgeLight/P0-F-62-ENV-06/SETUP-02-20261230-214750`。次はENV-06-06の正常系テスト検出をdotnet test経由で確認する。
 
+### 3.28 ENV-06-06実行結果
+
+2026-12-31、利用者提示ログによりENV-06-06-A～DをPASSとした。dotnet test経由で --list-tests --filter TestCategory=Normal を実行し、終了0、PROBE_TC_001～004の4件のみ検出、005は除外された。証跡: `D:/WORKPLACE/M1SH/DEV/Backups/WalkEdgeLight/P0-F-62-ENV-06/ENV-06-06-20261231-002443162`。次はENV-06-07正常系実行。カバレッジおよび異常終了動作は未検証。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
