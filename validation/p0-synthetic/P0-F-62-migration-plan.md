@@ -181,6 +181,10 @@ Coverlet.MTPの標準閾値判定機能を優先する。行・分岐とも100%�
 
 2026-12-31、利用者提示ログによりENV-06-08-A～DをPASSとした。TestCategory=IntentionalFailureでPROBE_TC_005のみ実行、合計1、失敗1、成功0、スキップ0、終了2。Assert.That(BranchProbe.EvaluateBranch(1), Is.EqualTo(0)) の期待値0、実際値1を確認。全体5.818秒。証跡: `D:/WORKPLACE/M1SH/DEV/Backups/WalkEdgeLight/P0-F-62-ENV-06/ENV-06-08-20261231-075332017`。次はENV-06-09～10の正常系カバレッジ計測。標準閾値の動作は未検証。
 
+### 3.31 ENV-06-09～10初回実行結果
+
+2027-01-01、利用者提示ログを確認。Normal 4件成功、失敗0、スキップ0、終了0、全体6.656秒。Coverletのinclude、cobertura、threshold 100、threshold-type line,branch、threshold-stat totalを指定したが、証跡ディレクトリ内の *.cobertura.xml 検出数0。ENV-06-09および10はNOT_VERIFIEDとし、計測・閾値動作をPASSとしない。証跡: `D:/WORKPLACE/M1SH/DEV/Backups/WalkEdgeLight/P0-F-62-ENV-06/ENV-06-09-10-20270101-154447703`。次は設定変更や再実行に先立ち、検証プロジェクトと今回の証跡内の生成ファイルを調査する。原因未確定。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
