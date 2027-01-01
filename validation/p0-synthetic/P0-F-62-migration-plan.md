@@ -185,6 +185,10 @@ Coverlet.MTPの標準閾値判定機能を優先する。行・分岐とも100%�
 
 2027-01-01、利用者提示ログを確認。Normal 4件成功、失敗0、スキップ0、終了0、全体6.656秒。Coverletのinclude、cobertura、threshold 100、threshold-type line,branch、threshold-stat totalを指定したが、証跡ディレクトリ内の *.cobertura.xml 検出数0。ENV-06-09および10はNOT_VERIFIEDとし、計測・閾値動作をPASSとしない。証跡: `D:/WORKPLACE/M1SH/DEV/Backups/WalkEdgeLight/P0-F-62-ENV-06/ENV-06-09-10-20270101-154447703`。次は設定変更や再実行に先立ち、検証プロジェクトと今回の証跡内の生成ファイルを調査する。原因未確定。
 
+### 3.32 ENV-06-09-10-DIAG-01調査結果
+
+2027-01-01、利用者提示ログにより、初回証跡のTestResults内に `coverage.cobertura.010127064454294.xml`（2654 bytes、15:44:54更新）が存在することを確認した。旧検索条件 `*.cobertura.xml` が識別文字列付きファイル名に一致しないことが未検出原因。Coverlet関連DLL、依存関係、設定も確認した。検索条件を `coverage.cobertura*.xml` に修正し、既存レポートの内容を検証する。再実行・再ビルド・設定変更は不要。ENV-06-09/10は内容確認まで保留。証跡: `D:/WORKPLACE/M1SH/DEV/Backups/WalkEdgeLight/P0-F-62-ENV-06/ENV-06-09-10-DIAG-01-20270101-163015142`。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
