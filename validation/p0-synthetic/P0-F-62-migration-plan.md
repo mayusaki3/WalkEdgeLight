@@ -252,6 +252,10 @@ ENV-06-01～14は全14項目PASS。NUnit5.0.0、NUnit3TestAdapter6.4.0、Microso
 
 利用者B案承認。tests/Core.Tests/Common/TestTolerances.cs に許容誤差定数のみ共通化する。PositionToleranceMetres、DistanceToleranceMetres、PlaneOffsetToleranceMetresは各1e-5 m、UnitNormalToleranceは1e-5（無次元）。判定はNUnitおよび.NET標準機能を使用し、テストデータは個別記述する。独自アサーション・汎用データ生成機構は作成しない。カバレッジ対象はCore本体のみとし、テストおよび支援コードを除外する。
 
+### 3.46 P0-F-62-MIG-27 ビルド生成物配置
+
+利用者B案承認。validation/p0-synthetic/Directory.Build.props に UseArtifactsOutput=true を設定し、SDK標準Artifacts Output Layoutを採用する。生成物は同階層のartifacts/に配置し、artifacts/、bin/、obj/、TestResults/をGit管理対象外とする。設定、ソース、packages.lock.jsonはGit管理する。継続検証証跡は既存バックアップ方針に従う。独自出力管理機構およびUnity互換性専用コードは追加しない。MTP・Coverletとの組み合わせはCore独立化検証、Godotとの組み合わせはGodot連携工程で確認する。現時点では未検証。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
