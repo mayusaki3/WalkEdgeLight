@@ -221,6 +221,21 @@ ENV-06-01～14は全14項目PASS。NUnit5.0.0、NUnit3TestAdapter6.4.0、Microso
 
 2027-01-02、利用者A案承認。3.39の検証済み4パッケージを正式採用する。SDK10.0.401以上の10.0系安定版、latestFeature、allowPrerelease=false、net10.0、C#14、MTP、テスト番号必須、行・分岐各100%、Coverlet標準閾値（total、line,branch）、strict、実行対象に応じた最小期待件数、中央パッケージ管理、ロックのGit管理、自動検証時locked-mode、明示的更新と再検証を採用する。独自実行基盤・閾値判定・VSTest両対応コードは作成しない。追加環境検証は現段階では行わず、Core独立ライブラリ詳細設計へ進む。3.39の未確認事項は維持する。本体設定・実装はまだ変更しない。
 
+### 3.41 P0-F-62-MIG-22 入力値検証方針
+
+利用者C案承認。既存公開API・処理・例外動作を維持し、現行動作を単体テストの基準とする。入力値検証の課題を記録し、Godot移行または正式仕様策定時に対応要否を評価する。今回の独立化では変更しない。
+
+| 課題ID | 対象 | 現行実装の確認事項 |
+| --- | --- | --- |
+| CORE-ISSUE-01 | CameraIntrinsics | 焦点距離・画像寸法等の妥当性検証なし |
+| CORE-ISSUE-02 | DepthFrame | null配列の明示検証なし |
+| CORE-ISSUE-03 | Pose3 | Quaternionの正規化・妥当性検証なし |
+| CORE-ISSUE-04 | SensorFrame | 引数の妥当性検証なし |
+| CORE-ISSUE-05 | PointReconstructor | null frameおよび内部パラメーターの妥当性の明示検証なし |
+| CORE-ISSUE-06 | GroundPlaneEstimator | 非有限点の明示検証なし |
+
+上記は現行ソースの特性であり、不具合確定または将来の修正承認ではない。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
