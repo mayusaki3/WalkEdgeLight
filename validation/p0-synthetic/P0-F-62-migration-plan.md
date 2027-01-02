@@ -240,6 +240,10 @@ ENV-06-01～14は全14項目PASS。NUnit5.0.0、NUnit3TestAdapter6.4.0、Microso
 
 利用者C案承認。NUnit標準CategoryでSpecification（正常系、境界値、規定済み異常系、数値精度）とCharacterization（未規定入力、現行例外動作、移行時の動作維持）を区別する。両分類を通常実行および総合カバレッジ計測に含め、行・分岐各100%を要求する。特性確認の期待値は将来の正式API仕様として保証しない。承認済み仕様変更時に対応テストを見直す。独自管理機構は作成しない。次はテスト番号、Category、ファイル配置の詳細設計。
 
+### 3.43 P0-F-62-MIG-24 テスト番号・配置
+
+利用者B案承認。対象型単位で `CORE-{対象識別子}-TC-{連番3桁}` を採番し、メソッド名は `CORE_{対象識別子}_TC_{連番}_{検証内容}` とする。識別子はCameraIntrinsics=CI、DepthFrame=DF、Pose3=P3、SensorFrame=SF、PointReconstructor=PR、Plane3=PL、GroundPlaneEstimator=GPE。tests/Core.Tests/SensorsおよびReconstruction配下に対象型ごとの<Type>Tests.csを配置し、分類は同一ファイル内のNUnit Categoryで管理する。番号はCore全体で一意、追加は対象型末尾、削除は欠番、再利用禁止、分類変更で改番しない。仕様書とコードで同一番号を使用し、パラメーター化テストも個々のケースを識別可能とする。次は数値演算テストの精度・許容誤差設計。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
