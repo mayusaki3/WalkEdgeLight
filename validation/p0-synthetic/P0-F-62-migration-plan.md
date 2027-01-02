@@ -256,6 +256,10 @@ ENV-06-01～14は全14項目PASS。NUnit5.0.0、NUnit3TestAdapter6.4.0、Microso
 
 利用者B案承認。validation/p0-synthetic/Directory.Build.props に UseArtifactsOutput=true を設定し、SDK標準Artifacts Output Layoutを採用する。生成物は同階層のartifacts/に配置し、artifacts/、bin/、obj/、TestResults/をGit管理対象外とする。設定、ソース、packages.lock.jsonはGit管理する。継続検証証跡は既存バックアップ方針に従う。独自出力管理機構およびUnity互換性専用コードは追加しない。MTP・Coverletとの組み合わせはCore独立化検証、Godotとの組み合わせはGodot連携工程で確認する。現時点では未検証。
 
+### 3.47 P0-F-62-MIG-28 Core独立ライブラリ詳細設計
+
+利用者承認により、[Core独立ライブラリ詳細設計](P0-F-62-core-design.md)を登録した。CORE-REQ-01～11、プロジェクト配置、SDK・パッケージ管理、公開7型の現行API・動作、単体テスト設計、許容誤差、行・分岐100%ゲート、CLI、生成物・証跡、既知課題・完了判定を整理した。現行6 C#ファイルをdevelopから再取得して照合した。本体の設定・ソース・テストコードには変更なし。設計登録コミット: 720396835de068119d23907e2e12ea16e62dd1a3。次はCore単体テスト仕様の作成・承認であり、本体の実装・実行検証は未着手。Godot連携およびその他の未検証事項は設計書13章に維持する。
+
 ## 4. 判定原則
 
 エンジン間では共通の幾何学的真値と許容誤差を基準とし、Fingerprint完全一致は要求しない。同一エンジン・同一条件での再現性は完全一致を要求する。既存の境界検出合格基準を緩和しない。深度・3D点群座標の数値計算許容誤差は1mmを維持する。
